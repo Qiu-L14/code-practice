@@ -1,7 +1,7 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
-from base.page_base import BasePage
+from framework.base_page import BasePage
 
 
 class InventoryPage(BasePage):

@@ -1,6 +1,6 @@
 # pages/login_page.py
 from selenium.webdriver.common.by import By
-from base.page_base import BasePage
+from framework.base_page import BasePage
 
 
 from config.config import BASE_URL

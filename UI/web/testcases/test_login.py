@@ -2,7 +2,8 @@
 import pytest
 import os
 from pages.login_page import LoginPage
-from common.tools import DriverUtil, GetLog
+from common.tools import GetLog
+from framework.driver_factory import DriverFactory
 from config.config import REPORT_PATH
 
 logger = GetLog.get_logger()
@@ -13,13 +14,13 @@ class TestLogin:
 
     def setup_method(self):
         """前置：每条用例前初始化浏览器和页面对象"""
-        self.driver = DriverUtil.get_driver()
+        self.driver = DriverFactory.create_driver()
         self.login_page = LoginPage(self.driver)
         self.login_page.open_page()
 
     def teardown_method(self):
         """后置：每条用例后关闭浏览器"""
-        DriverUtil.quit_driver(self.driver)
+        self.driver.quit()
 
     def test_login_success(self):
         """测试用例：登录成功"""

@@ -1,26 +1,26 @@
-from selenium.webdriver.support.ui import WebDriverWait
+import pytest
 from selenium.webdriver.support import expected_conditions as EC
+
 from pages.login_page import LoginPage
-from common.tools import DriverUtil
+
+
+@pytest.fixture
+def login_page(driver):
+    """为每条登录测试准备登录页，浏览器由 driver fixture 负责关闭。"""
+    page = LoginPage(driver)
+    page.open_page()
+    return page
 
 
 class TestSauceDemoLogin:
-    def setup_method(self):
-        self.driver = DriverUtil.get_driver()
-        self.login_page = LoginPage(self.driver)
-        self.login_page.open_page()
+    def test_login_success(self, login_page):
+        login_page.login("standard_user", "secret_sauce")
 
-    def teardown_method(self):
-        DriverUtil.quit_driver(self.driver)
+        # 登录后页面会跳转，先等待 URL 状态再做断言。
+        login_page.wait.until(EC.url_contains("/inventory.html"))
+        assert login_page.driver.current_url.endswith("/inventory.html")
 
-    def test_login_success(self):
-        self.login_page.login("standard_user", "secret_sauce")
+    def test_locked_out_user(self, login_page):
+        login_page.login("locked_out_user", "secret_sauce")
 
-        WebDriverWait(self.driver, 10).until(
-            EC.url_contains("/inventory.html")
-        )
-        assert self.driver.current_url.endswith("/inventory.html")
-
-    def test_locked_out_user(self):
-        self.login_page.login("locked_out_user", "secret_sauce")
-        assert "locked out" in self.login_page.get_error_result().lower()
+        assert "locked out" in login_page.get_error_result().lower()

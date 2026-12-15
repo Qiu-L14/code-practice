@@ -1,4 +1,4 @@
-from common.tools import DriverUtil
+from framework.driver_factory import DriverFactory
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
 from pages.product_detail_page import ProductPage
@@ -6,14 +6,15 @@ from pages.product_detail_page import ProductPage
 
 class TestInventory:
     def setup_method(self):
-        self.driver = DriverUtil.get_driver()
+        self.driver = DriverFactory.create_driver()
         self.login_page = LoginPage(self.driver)
         self.inventory_page = InventoryPage(self.driver)
+        self.login_page.open_page()
         self.login_page.login("standard_user", "secret_sauce")
         self.inventory_page.wait_until_loaded()
 
     def teardown_method(self):
-        DriverUtil.quit_driver(self.driver)
+        self.driver.quit()
 
     def test_inventory_list_displays_all_products(self):
         products = self.inventory_page.get_products()

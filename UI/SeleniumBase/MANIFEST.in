@@ -1,0 +1,11 @@
+include README.md
+include pytest.ini
+include setup.cfg
+include .gitignore
+include requirements.txt
+include install.sh
+include install.bat
+include virtualenv_install.sh
+include virtualenv_install.bat
+include seleniumbase/core/create_db_tables.sql
+include seleniumbase/extensions/*.zip

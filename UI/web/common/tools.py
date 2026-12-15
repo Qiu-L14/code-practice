@@ -1,38 +1,10 @@
 # common/tools.py
 import os
-from selenium import webdriver
-from config.config import BASE_URL, LOG_PATH
+from config.config import LOG_PATH
 import logging
 import time
 import json
 
-class DriverUtil:
-    """浏览器驱动工具类"""
-    @classmethod
-    def get_driver(cls, browser="chrome"):
-        """
-        获取浏览器驱动对象
-        :param browser: 浏览器类型，支持 chrome/firefox/edge
-        """
-        browser = browser.lower()
-        if browser == "chrome":
-            driver = webdriver.Chrome()
-        elif browser == "firefox":
-            driver = webdriver.Firefox()
-        elif browser == "edge":
-            driver = webdriver.Edge()
-        else:
-            raise ValueError(f"不支持的浏览器类型：{browser}")
-        
-        driver.maximize_window()
-        driver.get(BASE_URL)
-        return driver
-
-    @classmethod
-    def quit_driver(cls, driver):
-        """关闭浏览器驱动"""
-        if driver:
-            driver.quit()
 class GetLog:
     """日志工具类"""
     logger = None
