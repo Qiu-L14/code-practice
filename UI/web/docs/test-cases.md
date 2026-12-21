@@ -4,7 +4,7 @@
 
 目标：验证 SauceDemo 的登录、商品浏览、购物车、结账和退出登录核心 UI 流程。
 
-测试地址：`https://www.saucedemo.com/`（与 `UI/web/config/config.py` 中的 `BASE_URL` 保持一致）
+测试地址：`https://www.saucedemo.com/`（与 `UI/web/config/saucedemo.py` 中的 `BASE_URL` 保持一致）
 
 本清单面向 Selenium + pytest UI 自动化。每条用例应独立运行，不依赖其他用例先执行；除特殊说明外，每条用例使用新的浏览器会话。
 
@@ -93,7 +93,5 @@ SauceDemo 演示账号（密码均为 `secret_sauce`）：
 
 ## 5. 当前项目注意事项
 
-- `UI/web/testcases/test_login_saucedemo.py` 已覆盖正常登录和锁定用户，可与 SD-LOGIN-002、SD-LOGIN-006 对照整理。
-- `UI/web/testcases/test_login.py` 使用的账号和中文错误提示预期看起来与 SauceDemo 不一致。运行整个测试目录前，应先确认它属于哪个测试目标，避免把不相关用例混入 SauceDemo 回归。
-- `DriverUtil.get_driver()` 已打开配置中的基础 URL；测试初始化中若再次调用 `LoginPage.open_page()`，会重复打开登录页。实现自动化时建议统一由一个位置负责导航。
+- `UI/web/testcases/saucedemo/test_login_saucedemo.py` 已覆盖正常登录和锁定用户，可与 SD-LOGIN-002、SD-LOGIN-006 对照整理。
 - `LoginPage.get_success_result()` 当前引用的 `success_text` 定位已被注释。若登录成功测试需要读取页面文本，应先定义有效定位；也可以像现有 SauceDemo 用例一样验证 URL 和商品列表可见性。

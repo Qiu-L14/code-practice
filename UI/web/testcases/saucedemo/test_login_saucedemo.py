@@ -1,7 +1,7 @@
 import pytest
 from selenium.webdriver.support import expected_conditions as EC
 
-from pages.login_page import LoginPage
+from pages.saucedemo.login_page import LoginPage
 
 
 @pytest.fixture

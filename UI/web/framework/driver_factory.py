@@ -1,6 +1,9 @@
-from selenium import webdriver
+import os
 
-from config.config import DEFAULT_BROWSER
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+
+from config.config import CHROMEDRIVER_PATH, DEFAULT_BROWSER
 
 
 class DriverFactory:
@@ -10,7 +13,12 @@ class DriverFactory:
     def create_driver(browser=DEFAULT_BROWSER):
         browser = browser.lower()
         if browser == "chrome":
-            driver = webdriver.Chrome()
+            if os.path.isfile(CHROMEDRIVER_PATH):
+                driver = webdriver.Chrome(
+                    service=Service(executable_path=CHROMEDRIVER_PATH)
+                )
+            else:
+                driver = webdriver.Chrome()
         elif browser == "firefox":
             driver = webdriver.Firefox()
         elif browser == "edge":

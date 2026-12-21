@@ -1,6 +1,6 @@
 # UI 自动化测试框架说明
 
-本目录是基于 **Selenium + pytest + Page Object** 的 Web UI 自动化测试项目，当前测试目标为 [SauceDemo](https://www.saucedemo.com/)。
+本目录是基于 **Selenium + pytest + Page Object** 的 Web UI 自动化测试项目，目前包含 SauceDemo 测试。后续加入 Automation Exercise 等目标时，页面对象和用例按站点分目录，框架能力继续共享。
 
 框架的基本职责边界如下：
 
@@ -20,16 +20,23 @@ docs：维护测试范围和用例说明
 ```text
 UI/web/
 ├── framework/       # UI 自动化框架核心能力
-├── pages/           # 页面对象
-├── common/          # 仍在使用的通用工具
-├── config/          # 项目配置
-├── testcases/       # pytest 测试用例
+├── pages/           # 按目标站点组织的页面对象
+│   └── saucedemo/
+├── common/          # 通用工具
+├── config/          # 通用配置及各目标站点配置
+│   ├── config.py
+│   ├── saucedemo.py
+│   └── automation_exercise.py
+├── testcases/       # 按目标站点组织的 pytest 用例
+│   └── saucedemo/
 ├── docs/            # 测试文档
 ├── logs/            # 运行日志，不属于源码
 ├── reports/         # 测试报告、截图等运行产物
 ├── pytest.ini       # pytest 配置
 └── README.md        # 当前目录说明
 ```
+
+新站点的用例开始实现时，在 `pages/` 和 `testcases/` 下分别增加对应站点目录；通用能力仍放在 `framework/` 或 `common/`，不要复制一套框架。
 
 以下目录或文件可能由 Python、pytest 或测试运行过程自动生成：
 
@@ -67,9 +74,9 @@ UI/web/
 
 | 文件 | 页面职责 |
 |---|---|
-| `login_page.py` | 登录页定位器、打开登录页、输入账号密码、点击登录、读取登录错误提示。 |
-| `inventory_page.py` | 商品列表页加载、读取商品信息、打开商品详情。 |
-| `product_detail_page.py` | 商品详情页加载、读取商品详情、返回商品列表。 |
+| `saucedemo/login_page.py` | SauceDemo 登录页定位器、打开登录页、输入账号密码、点击登录、读取登录错误提示。 |
+| `saucedemo/inventory_page.py` | SauceDemo 商品列表页加载、读取商品信息、打开商品详情。 |
+| `saucedemo/product_detail_page.py` | SauceDemo 商品详情页加载、读取商品详情、返回商品列表。 |
 
 页面对象可以调用 `framework.base_page.BasePage` 提供的通用方法，但不应承担测试断言。例如，`InventoryPage` 可以返回商品列表，商品数量是否为 6 应由测试用例断言。
 
@@ -86,17 +93,17 @@ UI/web/
 
 ### 4. `config/`：配置层
 
-集中管理运行环境和框架配置，避免把 URL、浏览器类型和超时时间散落在页面或测试代码中。
+集中管理框架通用配置，并将每个目标站点的地址配置分开维护，避免不同网站共用或覆盖同一个 `BASE_URL`。
 
-当前 [config.py](config/config.py) 包含：
+当前配置：
 
-- `BASE_URL`：SauceDemo 基础地址；
-- `LOG_PATH`：日志输出目录；
-- `REPORT_PATH`：报告和运行产物目录；
-- `DEFAULT_BROWSER`：默认浏览器；
-- `ELEMENT_TIMEOUT`：元素等待超时时间。
+| 文件 | 作用 |
+|---|---|
+| [config.py](config/config.py) | 项目路径、日志/报告目录、默认浏览器、ChromeDriver 路径和元素等待时间。 |
+| [saucedemo.py](config/saucedemo.py) | SauceDemo 的 `BASE_URL`。 |
+| [automation_exercise.py](config/automation_exercise.py) | Automation Exercise 的 Web `BASE_URL` 和 API `API_BASE_URL`。 |
 
-后续可以根据需要增加环境变量或 pytest 命令行参数，用于覆盖浏览器、headless 模式和测试环境地址。账号密码等敏感信息不应写入配置文件。
+账号密码等敏感信息不应写入配置文件。
 
 ### 5. `testcases/`：测试用例层
 
@@ -111,9 +118,8 @@ UI/web/
 
 | 文件 | 内容 |
 |---|---|
-| `test_login_saucedemo.py` | SauceDemo 正常用户登录和锁定用户登录测试。 |
-| `test_inventory.py` | 商品列表、商品详情和返回商品列表测试。 |
-| `test_login.py` | 历史登录测试文件；当前账号和中文提示与 SauceDemo 不一致，确认目标前不要将它当作 SauceDemo 回归用例。 |
+| `saucedemo/test_login_saucedemo.py` | SauceDemo 正常用户登录和锁定用户登录测试。 |
+| `saucedemo/test_inventory.py` | SauceDemo 商品列表、商品详情和返回商品列表测试。 |
 
 测试用例不应直接重复实现元素定位细节；页面操作应尽量委托给 `pages/` 中的页面对象。
 
@@ -139,7 +145,7 @@ UI/web/
 
 ```text
 reports/
-└── testcases__test_login_saucedemo__TestSauceDemoLogin__test_login_success/
+└── testcases__saucedemo__test_login_saucedemo__TestSauceDemoLogin__test_login_success/
     ├── screenshot.png
     ├── page.html
     └── context.txt
@@ -209,10 +215,10 @@ reports/
 python -m pytest --collect-only -q
 
 # 运行 SauceDemo 登录测试
-python -m pytest testcases/test_login_saucedemo.py -q
+python -m pytest testcases/saucedemo/test_login_saucedemo.py -q
 
-# 运行商品列表和详情测试
-python -m pytest testcases/test_inventory.py -q
+# 运行 SauceDemo 商品列表和详情测试
+python -m pytest testcases/saucedemo/test_inventory.py -q
 
 # 运行全部已收集的测试
 python -m pytest -q

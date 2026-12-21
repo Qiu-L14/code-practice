@@ -1,0 +1,1 @@
+"""Automation Exercise UI tests."""

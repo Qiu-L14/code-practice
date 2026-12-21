@@ -3,7 +3,7 @@ from selenium.webdriver.common.by import By
 from framework.base_page import BasePage
 
 
-from config.config import BASE_URL
+from config.saucedemo import BASE_URL
 
 class LoginPage(BasePage):
     """登录页面对象类"""

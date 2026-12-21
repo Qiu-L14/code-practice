@@ -44,11 +44,11 @@ UI/web/
 
 ### 阶段 0：整理现状，建立可信的基线
 
-- [ ] 确认 `UI/web/testcases/test_login.py` 的目标网站和账号。它目前使用的账号及中文错误提示与 SauceDemo 配置不一致；确认后决定修正、迁移还是单独标记，避免混入 SauceDemo 回归集。
+- [x] 移除目标和账号与 SauceDemo 不一致的旧登录测试 `UI/web/testcases/test_login.py`，避免混入 SauceDemo 回归集。
 - [ ] 修复 `LoginPage.get_success_result()` 引用已注释掉的 `success_text` 定位器的问题；成功登录优先验证 URL 和登录后页面的可见状态。
-- [ ] 统一页面导航职责。`DriverUtil.get_driver()` 当前会打开 `BASE_URL`，而 `LoginPage.open_page()` 也会打开登录页；确定由测试/页面负责导航，driver 工厂只负责创建浏览器。
+- [x] 统一页面导航职责：`DriverFactory` 只创建浏览器；需要访问登录页时由 `LoginPage.open_page()` 显式导航。
 - [ ] 检查并脱敏日志。`BasePage.input_text()` 会记录输入值，密码等敏感内容不能明文写入日志。
-- [ ] 区分源码和运行产物：日志、截图、报告、pytest 缓存和 `__pycache__` 应按项目约定忽略，不提交。
+- [x] 区分源码和运行产物：`UI/web/.gitignore` 忽略日志、截图/报告、pytest 缓存和 `__pycache__`。
 
 **完成标准：** SauceDemo 测试目标明确；相关登录用例可独立运行；上述定位器、重复导航和敏感日志问题已处理。
 
